@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { courses } from "@/data/courses";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yogshala-theta.vercel.app";
+import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

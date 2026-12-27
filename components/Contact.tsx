@@ -12,7 +12,7 @@ const contactDetails = [
   },
   {
     label: "Email",
-    value: "hello@yogshala.com",
+    value: "hello@sthiramyogashala.com",
     icon: (
       <svg className="w-5 h-5 text-pine-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 002-2v10a2 2 0 002 2z" />

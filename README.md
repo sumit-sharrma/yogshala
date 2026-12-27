@@ -42,16 +42,15 @@ NEXT_PUBLIC_GOOGLE_SHEETS_URL=https://script.google.com/macros/s/.../exec
 - **Tailwind CSS 4**
 - **TypeScript**
 
-## TODO: Swap the temporary Vercel domain for a custom domain
+## Domain
 
-When replacing `yogshala-theta.vercel.app` with the real custom domain, complete these steps:
+The site's public address is `https://sthiramyogashala.com`, set in `lib/site.ts`
+(override with `NEXT_PUBLIC_SITE_URL`). DNS is managed at Namecheap.
 
-- [ ] Set the production env var in Vercel (**Settings → Environment Variables → Production**):
-      `NEXT_PUBLIC_SITE_URL=https://yourdomain.com`
-- [ ] (Optional) Update the hardcoded fallback in `app/layout.tsx`, `app/sitemap.ts`, and `app/robots.ts` if you want the fallback domain removed/changed.
-- [ ] Add the custom domain in Vercel (**Settings → Domains**) and point DNS at Vercel as instructed by the dashboard.
-- [ ] Deploy and verify these pages resolve to the new domain:
-      `https://yourdomain.com`, `/sitemap.xml`, `/robots.txt`, `/opengraph-image`
-- [ ] Confirm the rendered `canonical`, `og:url`, `og:image`, and sitemap `<loc>` URLs all use the new domain.
-- [ ] Re-submit the sitemap in Google Search Console (and Bing Webmaster Tools, if used) for the new domain.
-- [ ] Leave `NEXT_PUBLIC_GOOGLE_SHEETS_URL` in `.env.local` unchanged — it is unrelated to the domain.
+Still to do:
+
+- [ ] Add `sthiramyogashala.com` and `www.sthiramyogashala.com` in Vercel (**Settings → Domains**).
+- [ ] In Namecheap (**Advanced DNS**), remove the parking and redirect records and add the ones
+      Vercel shows. Keep the Namecheap nameservers and mail settings so email forwarding still works.
+- [ ] After deploying, check `/`, `/sitemap.xml`, `/robots.txt` and `/opengraph-image` on the domain.
+- [ ] Submit the sitemap in Google Search Console.
