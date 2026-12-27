@@ -187,3 +187,121 @@ input[type="range"]::-moz-range-thumb {
 .in-view .step-icon .scan-lens {
   animation: scan-x 1.2s ease-in-out infinite;
 }
+
+/* Course poses: each joint eases from a resting to a held position and back,
+   pausing briefly at both ends. Without animation (or with reduced motion) the
+   held position is shown.
+   Use animation longhands here: an `animation` shorthand without a name is
+   minified to `animation: none`. */
+.pose-straddle-left {
+  transform: rotate(-38deg);
+}
+.pose-straddle-right {
+  transform: rotate(38deg);
+}
+
+@keyframes pose-straddle-left {
+  0%, 12% { transform: rotate(0deg); }
+  82%, 100% { transform: rotate(-38deg); }
+}
+@keyframes pose-straddle-right {
+  0%, 12% { transform: rotate(0deg); }
+  82%, 100% { transform: rotate(38deg); }
+}
+@keyframes pose-boat-thigh {
+  0%, 12% { transform: rotate(-10deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes pose-boat-shin {
+  0%, 12% { transform: rotate(88deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes pose-boat-torso {
+  0%, 12% { transform: rotate(12deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes pose-reach-arm {
+  0%, 12% { transform: rotate(-142deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes pose-reach-forearm {
+  0%, 12% { transform: rotate(67.5deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes pose-reach-thigh {
+  0%, 12% { transform: rotate(98.5deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes pose-reach-shin {
+  0%, 12% { transform: rotate(-88deg); }
+  82%, 100% { transform: rotate(0deg); }
+}
+@keyframes pose-sway {
+  from { transform: rotate(-1.5deg); }
+  to { transform: rotate(1.5deg); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pose-live {
+    [class^="pose-"] {
+      animation-duration: 3.4s;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+    }
+    .pose-sway { animation-name: pose-sway; animation-duration: 2.3s; }
+    .pose-straddle-left { animation-name: pose-straddle-left; }
+    .pose-straddle-right { animation-name: pose-straddle-right; }
+    .pose-boat-thigh { animation-name: pose-boat-thigh; }
+    .pose-boat-shin { animation-name: pose-boat-shin; }
+    .pose-boat-torso { animation-name: pose-boat-torso; }
+    .pose-reach-arm { animation-name: pose-reach-arm; }
+    .pose-reach-forearm { animation-name: pose-reach-forearm; }
+    .pose-reach-thigh { animation-name: pose-reach-thigh; }
+    .pose-reach-shin { animation-name: pose-reach-shin; }
+  }
+
+  /* Lesson bars fill as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .lesson-bar {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+/* Course cards: hovering eases the figure from rest into the pose, and leaving
+   eases it back. Transitions (not keyframes) so it can reverse mid-movement.
+   Touch screens and reduced motion keep the held pose. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pose-hover [class^="pose-"] {
+    transition: transform 1.1s cubic-bezier(0.45, 0, 0.2, 1);
+  }
+  .pose-hover .pose-straddle-left { transform: rotate(0deg); }
+  .pose-hover .pose-straddle-right { transform: rotate(0deg); }
+  .pose-hover .pose-boat-thigh { transform: rotate(-10deg); }
+  .pose-hover .pose-boat-shin { transform: rotate(88deg); }
+  .pose-hover .pose-boat-torso { transform: rotate(12deg); }
+  .pose-hover .pose-reach-arm { transform: rotate(-142deg); }
+  .pose-hover .pose-reach-forearm { transform: rotate(67.5deg); }
+  .pose-hover .pose-reach-thigh { transform: rotate(98.5deg); }
+  .pose-hover .pose-reach-shin { transform: rotate(-88deg); }
+
+  .group:is(:hover, :has(:focus-visible)) .pose-hover {
+    .pose-straddle-left { transform: rotate(-38deg); }
+    .pose-straddle-right { transform: rotate(38deg); }
+    .pose-boat-thigh { transform: rotate(0deg); }
+    .pose-boat-shin { transform: rotate(0deg); }
+    .pose-boat-torso { transform: rotate(0deg); }
+    .pose-reach-arm { transform: rotate(0deg); }
+    .pose-reach-forearm { transform: rotate(0deg); }
+    .pose-reach-thigh { transform: rotate(0deg); }
+    .pose-reach-shin { transform: rotate(0deg); }
+  }
+}
