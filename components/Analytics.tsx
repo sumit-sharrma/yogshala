@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import posthog from "posthog-js";
 
 const SCROLL_DEPTHS = [25, 50, 75, 100];
+/** Ignore scrolling this soon after navigation: it is the browser moving to the top. */
+const SCROLL_SETTLE_MS = 1000;
 
 type Device = "mobile" | "tablet" | "desktop";
 
@@ -37,7 +40,8 @@ function initPostHog() {
     posthog.init(key, {
       api_host: "/ingest",
       capture_pageleave: true,
-      capture_pageview: true,
+      // Also count in-app navigation, not just the first page load.
+      capture_pageview: "history_change",
       capture_exceptions: true,
       disable_session_recording: false,
       person_profiles: "always",
@@ -71,6 +75,8 @@ function describeTarget(el: Element | null): string {
 }
 
 export default function AnalyticsProvider() {
+  const pathname = usePathname();
+
   useEffect(() => {
     initPostHog();
 
@@ -90,13 +96,12 @@ export default function AnalyticsProvider() {
       });
     };
 
-    const reportScroll = (depth: number) => {
-      trackEvent("scroll_depth", {
-        depth,
-        path: window.location.pathname,
-      });
-    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
+  // Runs per page, so each one reports its own scroll depth.
+  useEffect(() => {
     const fired = new Set<number>();
     const onScroll = () => {
       const doc = document.documentElement;
@@ -106,19 +111,19 @@ export default function AnalyticsProvider() {
       for (const depth of SCROLL_DEPTHS) {
         if (!fired.has(depth) && ratio >= depth) {
           fired.add(depth);
-          reportScroll(depth);
+          trackEvent("scroll_depth", { depth, path: pathname });
         }
       }
     };
 
-    document.addEventListener("click", onClick);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    const timer = setTimeout(() => {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }, SCROLL_SETTLE_MS);
     return () => {
-      document.removeEventListener("click", onClick);
+      clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

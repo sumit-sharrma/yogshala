@@ -4,13 +4,13 @@ import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import BuyBar from "@/components/courses/BuyBar";
+import BuyLink from "@/components/courses/BuyLink";
 import PoseScene from "@/components/courses/PoseScene";
 import Ridges from "@/components/courses/Ridges";
 import {
   courses,
   formatPrice,
   formatTotalDuration,
-  getBuyUrl,
   getCourse,
   getLessons,
   toSeconds,
@@ -54,7 +54,6 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
   const lessons = getLessons(course);
   const longestLesson = Math.max(...lessons.map((lesson) => toSeconds(lesson.duration)));
   const price = formatPrice(course.priceInr);
-  const buyUrl = getBuyUrl(course);
   const facts = [`${lessons.length} videos`, formatTotalDuration(course), course.format];
 
   return (
@@ -94,15 +93,14 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                   ))}
                 </ul>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <a
+                  <BuyLink
                     data-buy
-                    href={buyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    course={course}
+                    placement="hero"
                     className="px-8 py-4 bg-clay-600 text-white font-medium rounded-lg hover:bg-clay-500 transition-colors"
                   >
                     Buy on WhatsApp
-                  </a>
+                  </BuyLink>
                   <p>
                     <span className="block font-display text-3xl font-semibold leading-tight">
                       {price}
@@ -203,14 +201,13 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
               >
                 Ready to roll out your mat?
               </h2>
-              <a
-                href={buyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BuyLink
+                course={course}
+                placement="closing"
                 className="mt-8 inline-block px-8 py-4 bg-clay-600 text-white font-medium rounded-lg hover:bg-clay-500 transition-colors"
               >
                 Buy on WhatsApp for {price}
-              </a>
+              </BuyLink>
               {course.pairsWith && pairedCourse && (
                 <p className="mt-8 max-w-md text-base text-white/80 leading-relaxed">
                   {course.pairsWith.reason}{" "}
@@ -240,7 +237,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
         </section>
       </main>
       <SiteFooter />
-      <BuyBar title={course.title} price={price} buyUrl={buyUrl} />
+      <BuyBar course={course} />
     </>
   );
 }
