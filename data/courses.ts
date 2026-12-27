@@ -26,7 +26,6 @@ const WHATSAPP_NUMBER = "919818765004";
 const GENERAL_HEALTH_NOTE =
   "Work within a comfortable range and stop if anything hurts. If you are injured, pregnant, or have a medical condition, check with your doctor before starting.";
 
-// TODO: prices are placeholders. Set the real ones before publishing.
 export const courses: Course[] = [
   {
     slug: "lower-back-pain-sciatica",
